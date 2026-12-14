@@ -28,13 +28,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - uses: actions/setup-python@v5
       with:
         python-version: '3.9'  
     - name: Cache SAM CLI
       id: cache-sam
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.aws-sam-cli
         key: ${{ runner.os }}-sam-cli-${{ hashFiles('**/*.lock') }}
@@ -68,13 +68,13 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.pull_request.merged == true
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           name: sam-artifacts
           path: .aws-sam/build
       - name: Configure AWS credentials for Dev
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ env.DEV_AWS_ACCOUNT_ID }}:role/${{ env.DEV_AWS_IAM_ROLE_NAME }}
           role-session-name: github-actions-session
@@ -94,13 +94,13 @@ jobs:
       change_set_description: ${{ steps.describe_changeset.outputs.change_set_description }}
 
     steps:        
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           name: sam-artifacts
           path: .aws-sam/build
       - name: Configure AWS credentials for Prod
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ env.PROD_AWS_ACCOUNT_ID }}:role/${{ env.PROD_AWS_IAM_ROLE_NAME }}
           role-session-name: github-actions-session
@@ -153,7 +153,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Configure AWS credentials for Prod
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ env.PROD_AWS_ACCOUNT_ID }}:role/${{ env.PROD_AWS_IAM_ROLE_NAME }}
           role-session-name: github-actions-session

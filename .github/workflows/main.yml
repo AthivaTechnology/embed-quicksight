@@ -69,7 +69,7 @@ jobs:
     if: github.event.pull_request.merged == true
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: sam-artifacts
           path: .aws-sam/build
@@ -95,7 +95,7 @@ jobs:
 
     steps:        
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: sam-artifacts
           path: .aws-sam/build

@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: '3.9'  
     - name: Cache SAM CLI
@@ -58,7 +58,7 @@ jobs:
         sam build
       
     - name: Upload SAM build artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: sam-artifacts
         path: |
@@ -69,7 +69,7 @@ jobs:
     if: github.event.pull_request.merged == true
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: sam-artifacts
           path: .aws-sam/build
@@ -95,7 +95,7 @@ jobs:
 
     steps:        
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: sam-artifacts
           path: .aws-sam/build
@@ -115,7 +115,7 @@ jobs:
         id: get_changeset
         run: |
           change_set_name=$(aws cloudformation list-change-sets --stack-name prod-embed-quicksight --query 'Summaries | sort_by(@, &CreationTime) | [-1].ChangeSetName' --output text)
-          echo "::set-output name=change_set_name::$change_set_name"
+          echo "echo "change_set_name=$change_set_name"" >> $GITHUB_OUTPUT
 
       - name: Enhanced Change Set
         run: |
